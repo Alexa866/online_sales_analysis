@@ -5,14 +5,11 @@ from product_manager import ProductManager
 def main():
     manager = ProductManager()
 
-    manager.add_product(Product("Laptop", 3500, 5))
-    manager.add_product(Product("Mouse", 80, 20))
-    manager.add_product(Product("Keyboard", 250, 10))
-
-    print("Produse disponibile:")
-    manager.display_all_products()
-
-    print(f"\nValoarea totală a inventarului: {manager.total_inventory_value():.2f}")
+    manager.add_product(Product("Laptop PRO", 3999, 3))
+    manager.add_product(Product("Mouse Wireless", 120, 15))
+    manager.add_product(Product("Keyboard RGB", 350, 8))
+    manager.add_product(Product("Headphones PRO", 550, 5))
+    manager.add_product(Product("Monitor 27inch", 1100, 2))
 
 
 if __name__ == "__main__":
