@@ -1,5 +1,7 @@
+import random
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 
 def main():
@@ -8,11 +10,17 @@ def main():
     manager.add_product(Product("Laptop", 3500, 5))
     manager.add_product(Product("Mouse", 80, 20))
     manager.add_product(Product("Keyboard", 250, 10))
+    manager.add_product(Product("Headphones", 300, 7))
+    manager.add_product(Product("Monitor", 900, 4))
 
-    print("Produse disponibile:")
-    manager.display_all_products()
+    cart = Cart()
 
-    print(f"\nValoarea totală a inventarului: {manager.total_inventory_value():.2f}")
+    selected_products = random.sample(manager.products, 3)
+    for p in selected_products:
+        cart.add_product(p, quantity=1)
+
+    cart.display_cart()
+    print(f"\nTotal de plată: {cart.total_value():.2f}")
 
 
 if __name__ == "__main__":
