@@ -17,3 +17,9 @@ class ProductManager:
         for product in self.products:
             total += product.price * product.quantity
         return total
+    def remove_product_by_name(self, name: str) -> bool:
+        for i, product in enumerate(self.products):
+            if product.name.lower() == name.lower():
+                del self.products[i]
+                return True
+        return False
